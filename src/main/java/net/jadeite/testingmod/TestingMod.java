@@ -2,9 +2,12 @@ package net.jadeite.testingmod;
 
 import net.fabricmc.api.ModInitializer;
 
+import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
+import net.jadeite.testingmod.attachment.ModAttachmentTypes;
 import net.jadeite.testingmod.block.ModBlocks;
 import net.jadeite.testingmod.creativemodetab.ModCreativeModeTabs;
 import net.jadeite.testingmod.data.ModDataComponents;
+import net.jadeite.testingmod.event.ModServerEvents;
 import net.jadeite.testingmod.item.ModItems;
 import net.jadeite.testingmod.keybind.ModKeyMappings;
 import net.jadeite.testingmod.networking.ModPackets;
@@ -26,6 +29,11 @@ public class TestingMod implements ModInitializer {
 		ModFuels.registerFuels();
 		ModDataComponents.registerDataComponents();
 		ModPackets.registerPackets();
+		ModAttachmentTypes.registerModAttachments();
+
+		ServerPlayerEvents.JOIN.register(ModServerEvents::onPlayerJoin);
+		ServerPlayerEvents.COPY_FROM.register(ModServerEvents::onPlayerCopyFrom);
+		ServerPlayerEvents.AFTER_RESPAWN.register(ModServerEvents::onPlayerAfterRespawn);
 	}
 
 	// Removable?

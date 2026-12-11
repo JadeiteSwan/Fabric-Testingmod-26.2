@@ -1,5 +1,6 @@
 package net.jadeite.testingmod.item.custom;
 
+import net.jadeite.testingmod.attachment.ModAttachmentTypes;
 import net.jadeite.testingmod.block.ModBlocks;
 import net.jadeite.testingmod.data.ModDataComponents;
 import net.minecraft.client.Minecraft;
@@ -35,12 +36,20 @@ public class ChiselItem extends Item {
         Level level = context.getLevel();
         Block clickedBlock = level.getBlockState(context.getClickedPos()).getBlock();
 
-        if(CHISEL_MAP.containsKey(clickedBlock) && !level.isClientSide()) {
-            level.setBlockAndUpdate(context.getClickedPos(), CHISEL_MAP.get(clickedBlock).defaultBlockState());
+        if(CHISEL_MAP.containsKey(clickedBlock)) {
 
-            context.getItemInHand().hurtAndBreak(1, context.getPlayer(), context.getHand());
+            if(context.getPlayer().hasAttached(ModAttachmentTypes.MANA) && context.getPlayer().getAttached(ModAttachmentTypes.MANA) <= 0) {
+                context.getPlayer().sendSystemMessage(Component.literal("Not enough mana!"));
+            }
 
-            context.getItemInHand().set(ModDataComponents.COORDINATES, context.getClickedPos());
+            if(!level.isClientSide() && context.getPlayer().hasAttached(ModAttachmentTypes.MANA) && context.getPlayer().getAttached(ModAttachmentTypes.MANA) > 0) {
+                level.setBlockAndUpdate(context.getClickedPos(), CHISEL_MAP.get(clickedBlock).defaultBlockState());
+
+                context.getItemInHand().hurtAndBreak(1, context.getPlayer(), context.getHand());
+
+                context.getItemInHand().set(ModDataComponents.COORDINATES, context.getClickedPos());
+                context.getPlayer().setAttached(ModAttachmentTypes.MANA, context.getPlayer().getAttached(ModAttachmentTypes.MANA) - 1);
+            }
         }
 
         return InteractionResult.SUCCESS;
