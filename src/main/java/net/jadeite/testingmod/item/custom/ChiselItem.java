@@ -1,11 +1,15 @@
 package net.jadeite.testingmod.item.custom;
 
 import net.jadeite.testingmod.attachment.ModAttachmentTypes;
+import net.jadeite.testingmod.attachment.handler.ManaHandler;
 import net.jadeite.testingmod.block.ModBlocks;
 import net.jadeite.testingmod.data.ModDataComponents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
@@ -38,17 +42,18 @@ public class ChiselItem extends Item {
 
         if(CHISEL_MAP.containsKey(clickedBlock)) {
 
-            if(context.getPlayer().hasAttached(ModAttachmentTypes.MANA) && context.getPlayer().getAttached(ModAttachmentTypes.MANA) <= 0) {
+            if(!ManaHandler.hasPlayerManaLeft(context.getPlayer())) {
                 context.getPlayer().sendSystemMessage(Component.literal("Not enough mana!"));
             }
 
-            if(!level.isClientSide() && context.getPlayer().hasAttached(ModAttachmentTypes.MANA) && context.getPlayer().getAttached(ModAttachmentTypes.MANA) > 0) {
-                level.setBlockAndUpdate(context.getClickedPos(), CHISEL_MAP.get(clickedBlock).defaultBlockState());
+            if(!level.isClientSide() && ManaHandler.hasPlayerManaLeft(context.getPlayer())) {
+                level.setBlock(context.getClickedPos(), CHISEL_MAP.get(clickedBlock).defaultBlockState(), 3);
 
-                context.getItemInHand().hurtAndBreak(1, context.getPlayer(), context.getHand());
+                context.getItemInHand().hurtAndBreak(1, ((ServerLevel) level), ((ServerPlayer) context.getPlayer()),
+                        item -> context.getPlayer().onEquippedItemBroken(item, EquipmentSlot.MAINHAND));
 
                 context.getItemInHand().set(ModDataComponents.COORDINATES, context.getClickedPos());
-                context.getPlayer().setAttached(ModAttachmentTypes.MANA, context.getPlayer().getAttached(ModAttachmentTypes.MANA) - 1);
+                ManaHandler.removeMana(((ServerPlayer) context.getPlayer()), 1);
             }
         }
 
