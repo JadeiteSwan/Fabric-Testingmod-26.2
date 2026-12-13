@@ -5,6 +5,7 @@ import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
 import net.jadeite.testingmod.attachment.ModAttachmentTypes;
 import net.jadeite.testingmod.block.ModBlocks;
+import net.jadeite.testingmod.consumeeffect.ModConsumeEffects;
 import net.jadeite.testingmod.creativemodetab.ModCreativeModeTabs;
 import net.jadeite.testingmod.data.ModDataComponents;
 import net.jadeite.testingmod.event.ModServerEvents;
@@ -30,6 +31,7 @@ public class TestingMod implements ModInitializer {
 		ModDataComponents.registerDataComponents();
 		ModPackets.registerPackets();
 		ModAttachmentTypes.registerModAttachments();
+		ModConsumeEffects.registerModConsumeEffects();
 
 		ServerPlayerEvents.JOIN.register(ModServerEvents::onPlayerJoin);
 		ServerPlayerEvents.COPY_FROM.register(ModServerEvents::onPlayerCopyFrom);

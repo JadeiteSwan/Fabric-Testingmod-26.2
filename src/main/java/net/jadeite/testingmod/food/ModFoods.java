@@ -1,5 +1,6 @@
 package net.jadeite.testingmod.food;
 
+import net.jadeite.testingmod.consumeeffect.ManaAddConsumeEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.food.FoodProperties;
@@ -11,6 +12,7 @@ public class ModFoods {
     public static final FoodProperties MELTED_CHEESE = new FoodProperties.Builder().nutrition(3).saturationModifier(2f).build();
 
     public static final Consumable MELTED_CHEESE_CONSUMABLE = Consumables.defaultFood()
-            .consumeSeconds(3f).onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.HASTE, 30, 2))).build();
-
+            .consumeSeconds(3f).onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(MobEffects.HASTE, 30, 2)))
+            .onConsume(new ManaAddConsumeEffect())
+            .build();
 }
