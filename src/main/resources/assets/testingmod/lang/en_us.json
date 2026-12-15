@@ -3,6 +3,8 @@
   "item.testingmod.raw_cheese_item": "Raw Cheese",
   "item.testingmod.coal_cheese": "Coal Cheese",
 
+  "item.testingmod.cheese_seeds": "Cheese Seeds",
+
   "item.testingmod.melted_cheese": "Melted Cheese",
 
   "item.testingmod.cheese_sword": "Cheese Sword",
@@ -43,6 +45,8 @@
 
   "block.testingmod.cheese_door": "Cheese Door",
   "block.testingmod.cheese_trapdoor": "Cheese Trapdoor",
+
+  "block.testingmod.cheese_crop": "Cheese Crop",
 
   "creativemodetab.testingmod.cheese_items": "Cheese Items",
   "creativemodetab.testingmod.cheese_blocks": "Cheese Blocks",

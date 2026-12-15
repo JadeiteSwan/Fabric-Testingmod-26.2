@@ -56,5 +56,8 @@ public class ModItemTagsProvider extends FabricTagsProvider.ItemTagsProvider {
 
         tag(ItemTags.BOW_ENCHANTABLE)
                 .add(ModItems.getRK(ModItems.CHEESE_BOW));
+
+        tag(ItemTags.VILLAGER_PLANTABLE_SEEDS)
+                .add(ModItems.getRK(ModItems.CHEESE_SEEDS));
     }
 }

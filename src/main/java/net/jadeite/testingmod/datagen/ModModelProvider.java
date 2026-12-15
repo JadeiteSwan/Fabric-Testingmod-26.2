@@ -3,6 +3,7 @@ package net.jadeite.testingmod.datagen;
 import net.fabricmc.fabric.api.client.datagen.v1.provider.FabricModelProvider;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.jadeite.testingmod.block.ModBlocks;
+import net.jadeite.testingmod.block.custom.CheeseCropBlock;
 import net.jadeite.testingmod.block.custom.CheeseLampBlock;
 import net.jadeite.testingmod.data.ModDataComponents;
 import net.jadeite.testingmod.item.ModArmorMaterials;
@@ -54,6 +55,9 @@ public class ModModelProvider extends FabricModelProvider {
         // DOORS AND TRAPDOORS
         blockModelGenerators.createDoor(ModBlocks.CHEESE_DOOR);
         blockModelGenerators.createTrapdoor(ModBlocks.CHEESE_TRAPDOOR);
+
+        // CROPS
+        blockModelGenerators.createCropBlock(ModBlocks.CHEESE_CROP, CheeseCropBlock.AGE, 0, 1, 2, 3, 4, 5, 6);
     }
 
     @Override

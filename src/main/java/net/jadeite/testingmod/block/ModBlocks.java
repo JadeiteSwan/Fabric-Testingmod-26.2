@@ -1,6 +1,7 @@
 package net.jadeite.testingmod.block;
 
 import net.jadeite.testingmod.TestingMod;
+import net.jadeite.testingmod.block.custom.CheeseCropBlock;
 import net.jadeite.testingmod.block.custom.CheeseLampBlock;
 import net.jadeite.testingmod.block.custom.MagicBlock;
 import net.minecraft.core.Registry;
@@ -123,11 +124,24 @@ public class ModBlocks {
                             .strength(1f)
                             .pushReaction(PushReaction.DESTROY)));
 
+    // CROPS
+    public static final Block CHEESE_CROP = registerBlockWithoutBlockItem("cheese_crop",
+            properties -> new CheeseCropBlock(properties
+                    .randomTicks()
+                    .noCollision()
+                    .instabreak()
+                    .sound(SoundType.CROP)
+                    .pushReaction(PushReaction.DESTROY)));
+
     // BLOCK TOOLTIPS
     private static Block registerBlock(String name, Function<BlockBehaviour.Properties, Block> function, Component... tooltips) {
         Block toRegister = function.apply(BlockBehaviour.Properties.of().setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(TestingMod.MOD_ID, name))));
         registerBlockItem(name, toRegister, tooltips);
         return Registry.register(BuiltInRegistries.BLOCK, Identifier.fromNamespaceAndPath(TestingMod.MOD_ID, name), toRegister);
+    }
+
+    private static Block registerBlockWithoutBlockItem(String name, Function<BlockBehaviour.Properties, Block> function) {
+        return Registry.register(BuiltInRegistries.BLOCK, Identifier.fromNamespaceAndPath(TestingMod.MOD_ID, name), function.apply(BlockBehaviour.Properties.of().setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(TestingMod.MOD_ID, name)))));
     }
 
     private static void registerBlockItem(String name, Block block, Component... tooltips) {

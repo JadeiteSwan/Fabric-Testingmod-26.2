@@ -2,6 +2,7 @@ package net.jadeite.testingmod.item;
 
 import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.jadeite.testingmod.TestingMod;
+import net.jadeite.testingmod.block.ModBlocks;
 import net.jadeite.testingmod.food.ModFoods;
 import net.jadeite.testingmod.item.custom.ChiselItem;
 import net.jadeite.testingmod.item.custom.HammerItem;
@@ -26,6 +27,8 @@ public class ModItems {
     public static final Item CHEESE_ITEM = registerItem("cheese_item", Item::new /* properties -> new Item(properties.)*/);
     public static final Item RAW_CHEESE_ITEM = registerItem("raw_cheese_item", Item::new);
     public static final Item COAL_CHEESE = registerItem("coal_cheese", properties -> new Item(properties.stacksTo(8)));
+
+    public static final Item CHEESE_SEEDS = registerItem("cheese_seeds", properties -> new BlockItem(ModBlocks.CHEESE_CROP, properties.useItemDescriptionPrefix()));
 
     // COMPLEX ITEMS
     public static final Item CHISEL = registerItem("chisel", properties -> new ChiselItem(properties.durability(64)));

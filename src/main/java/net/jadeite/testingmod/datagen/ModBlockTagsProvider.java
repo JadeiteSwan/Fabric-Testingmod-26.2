@@ -90,5 +90,8 @@ public class ModBlockTagsProvider extends FabricTagsProvider.BlockTagsProvider {
                 .forceAddTag(BlockTags.MINEABLE_WITH_PICKAXE)
                 .forceAddTag(BlockTags.MINEABLE_WITH_AXE)
                 .forceAddTag(BlockTags.MINEABLE_WITH_SHOVEL);
+
+        tag(BlockTags.CROPS)
+                .add(ModBlocks.getRK(ModBlocks.CHEESE_CROP));
     }
 }
