@@ -30,11 +30,13 @@ public class ModItems {
 
     public static final Item CHEESE_SEEDS = registerItem("cheese_seeds", properties -> new BlockItem(ModBlocks.CHEESE_CROP, properties.useItemDescriptionPrefix()));
 
+    public static final Item CHEESE_BERRIES = registerItem("cheese_berries", properties -> new BlockItem(ModBlocks.CHEESE_BERRY_BUSH, properties.food(ModFoods.CHEESE_BERRIES, ModFoods.CHEESE_BERRIES_EFFECT).useItemDescriptionPrefix()));
+
     // COMPLEX ITEMS
     public static final Item CHISEL = registerItem("chisel", properties -> new ChiselItem(properties.durability(64)));
 
     // FOODS
-    public static final Item MELTED_CHEESE = registerItem("melted_cheese", properties -> new Item(properties.food(ModFoods.MELTED_CHEESE, ModFoods.MELTED_CHEESE_CONSUMABLE)) {
+    public static final Item MELTED_CHEESE = registerItem("melted_cheese", properties -> new Item(properties.food(ModFoods.MELTED_CHEESE, ModFoods.MELTED_CHEESE_EFFECT)) {
         @Override
         public void appendHoverText(ItemStack itemStack, TooltipContext context, TooltipDisplay display, Consumer<Component> builder, TooltipFlag tooltipFlag) {
             builder.accept(Component.translatable("tooltip.testingmod.melted_cheese"));

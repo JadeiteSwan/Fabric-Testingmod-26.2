@@ -3,6 +3,7 @@ package net.jadeite.testingmod.datagen;
 import net.fabricmc.fabric.api.client.datagen.v1.provider.FabricModelProvider;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.jadeite.testingmod.block.ModBlocks;
+import net.jadeite.testingmod.block.custom.CheeseBerryBushBlock;
 import net.jadeite.testingmod.block.custom.CheeseCropBlock;
 import net.jadeite.testingmod.block.custom.CheeseLampBlock;
 import net.jadeite.testingmod.data.ModDataComponents;
@@ -59,6 +60,7 @@ public class ModModelProvider extends FabricModelProvider {
 
         // CROPS
         blockModelGenerators.createCropBlock(ModBlocks.CHEESE_CROP, CheeseCropBlock.AGE, 0, 1, 2, 3, 4, 5, 6);
+        blockModelGenerators.createCrossBlock(ModBlocks.CHEESE_BERRY_BUSH, BlockModelGenerators.PlantType.NOT_TINTED, CheeseBerryBushBlock.AGE, 0, 1, 2, 3);
 
         // FLOWERS
         blockModelGenerators.createPlantWithDefaultItem(ModBlocks.CHEESE_FLOWER, ModBlocks.POTTED_CHEESE_FLOWER, BlockModelGenerators.PlantType.TINTED);

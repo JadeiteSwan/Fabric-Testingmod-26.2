@@ -10,5 +10,6 @@ public class ModCompostables {
         CompostableRegistry.INSTANCE.add(ModItems.MELTED_CHEESE, 0.85f);
         CompostableRegistry.INSTANCE.add(ModItems.CHEESE_SEEDS, 0.2f);
         CompostableRegistry.INSTANCE.add(ModBlocks.CHEESE_FLOWER, 0.3f);
+        CompostableRegistry.INSTANCE.add(ModItems.CHEESE_BERRIES, 0.2f);
     }
 }

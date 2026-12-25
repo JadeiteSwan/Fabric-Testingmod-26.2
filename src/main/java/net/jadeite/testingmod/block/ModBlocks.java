@@ -1,6 +1,7 @@
 package net.jadeite.testingmod.block;
 
 import net.jadeite.testingmod.TestingMod;
+import net.jadeite.testingmod.block.custom.CheeseBerryBushBlock;
 import net.jadeite.testingmod.block.custom.CheeseCropBlock;
 import net.jadeite.testingmod.block.custom.CheeseLampBlock;
 import net.jadeite.testingmod.block.custom.MagicBlock;
@@ -147,6 +148,15 @@ public class ModBlocks {
                     .noCollision()
                     .instabreak()
                     .sound(SoundType.CROP)
+                    .pushReaction(PushReaction.DESTROY)));
+
+    public static final Block CHEESE_BERRY_BUSH = registerBlockWithoutBlockItem("cheese_berry_bush",
+            properties -> new CheeseBerryBushBlock(properties
+                    .instabreak()
+                    .noCollision()
+                    .randomTicks()
+                    .sound(SoundType.SWEET_BERRY_BUSH)
+                    .mapColor(MapColor.COLOR_GREEN)
                     .pushReaction(PushReaction.DESTROY)));
 
     // FLOWERS

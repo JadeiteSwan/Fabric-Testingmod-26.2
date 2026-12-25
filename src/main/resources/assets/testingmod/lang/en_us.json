@@ -6,6 +6,7 @@
   "item.testingmod.cheese_seeds": "Cheese Seeds",
 
   "item.testingmod.melted_cheese": "Melted Cheese",
+  "item.testingmod.cheese_berries": "Cheese Berries",
 
   "item.testingmod.cheese_sword": "Cheese Sword",
   "item.testingmod.cheese_pickaxe": "Cheese Pickaxe",
@@ -48,6 +49,7 @@
   "block.testingmod.cheese_trapdoor": "Cheese Trapdoor",
 
   "block.testingmod.cheese_crop": "Cheese Crop",
+  "block.testingmod.cheese_berry_bush": "Cheese Berry Bush",
 
   "block.testingmod.cheese_flower": "Cheese Flower",
   "block.testingmod.potted_cheese_flower": "Potted Cheese Flower",

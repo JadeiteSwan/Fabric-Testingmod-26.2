@@ -3,6 +3,7 @@ package net.jadeite.testingmod.datagen;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricBlockLootSubProvider;
 import net.jadeite.testingmod.block.ModBlocks;
+import net.jadeite.testingmod.block.custom.CheeseBerryBushBlock;
 import net.jadeite.testingmod.block.custom.CheeseCropBlock;
 import net.jadeite.testingmod.item.ModItems;
 import net.minecraft.advancements.predicates.StatePropertiesPredicate;
@@ -12,6 +13,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.functions.ApplyBonusCount;
@@ -29,6 +31,7 @@ public class ModBlockLootTableProvider extends FabricBlockLootSubProvider {
 
     @Override
     public void generate() {
+        var enchantments = this.registries.lookupOrThrow(Registries.ENCHANTMENT);
 
         // BLOCKS
         dropSelf(ModBlocks.CHEESE_BLOCK);
@@ -61,6 +64,22 @@ public class ModBlockLootTableProvider extends FabricBlockLootSubProvider {
         // CROPS
         var builder = LootItemBlockStatePropertyCondition.hasBlockStateProperties(ModBlocks.CHEESE_CROP).setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(CheeseCropBlock.AGE, CheeseCropBlock.MAX_AGE));
         add(ModBlocks.CHEESE_CROP, createCropDrops(ModBlocks.CHEESE_CROP, ModItems.CHEESE_ITEM, ModItems.CHEESE_SEEDS, builder));
+
+        this.add(ModBlocks.CHEESE_BERRY_BUSH, block -> this.applyExplosionDecay(block, LootTable.lootTable().withPool(
+                        LootPool.lootPool()
+                                .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(ModBlocks.CHEESE_BERRY_BUSH)
+                                        .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(CheeseBerryBushBlock.AGE, 3))
+                                )
+                                .add(LootItem.lootTableItem(ModItems.CHEESE_BERRIES))
+                                .apply(SetItemCountFunction.setCount(UniformGenerator.between(2.0F, 3.0F)))
+                                .apply(ApplyBonusCount.addUniformBonusCount(enchantments.getOrThrow(Enchantments.FORTUNE)))
+                ).withPool(LootPool.lootPool()
+                        .when(LootItemBlockStatePropertyCondition.hasBlockStateProperties(ModBlocks.CHEESE_BERRY_BUSH)
+                                .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(CheeseBerryBushBlock.AGE, 2))
+                        )
+                        .add(LootItem.lootTableItem(ModItems.CHEESE_BERRIES))
+                        .apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0F, 2.0F)))
+                        .apply(ApplyBonusCount.addUniformBonusCount(enchantments.getOrThrow(Enchantments.FORTUNE))))));
 
         // FLOWERS
         dropSelf(ModBlocks.CHEESE_FLOWER);
