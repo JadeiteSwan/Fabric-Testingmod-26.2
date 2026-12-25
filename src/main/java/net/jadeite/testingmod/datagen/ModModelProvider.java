@@ -36,6 +36,7 @@ public class ModModelProvider extends FabricModelProvider {
         blockModelGenerators.createTrivialCube(ModBlocks.CHEESE_ORE);
         blockModelGenerators.createTrivialCube(ModBlocks.BOUNTIFUL_CHEESE_ORE);
         blockModelGenerators.createTrivialCube(ModBlocks.MAGIC_BLOCK);
+        blockModelGenerators.createTintedLeaves(ModBlocks.COLORED_LEAVES, TexturedModel.LEAVES, -1);
 
         MultiVariant off = blockModelGenerators.plainVariant(TexturedModel.CUBE.create(ModBlocks.CHEESE_LAMP, blockModelGenerators.modelOutput));
         MultiVariant on = BlockModelGenerators.plainVariant(blockModelGenerators.createSuffixedVariant(ModBlocks.CHEESE_LAMP, "_on", ModelTemplates.CUBE_ALL, TextureMapping::cube));

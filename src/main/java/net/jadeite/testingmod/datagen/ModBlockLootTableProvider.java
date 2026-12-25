@@ -35,6 +35,7 @@ public class ModBlockLootTableProvider extends FabricBlockLootSubProvider {
         dropSelf(ModBlocks.RAW_CHEESE_BLOCK);
         dropSelf(ModBlocks.MAGIC_BLOCK);
         dropSelf(ModBlocks.CHEESE_LAMP);
+        dropSelf(ModBlocks.COLORED_LEAVES);
 
         // ORES
         add(ModBlocks.CHEESE_ORE, createOreDrop(ModBlocks.CHEESE_ORE, ModItems.RAW_CHEESE_ITEM));

@@ -69,6 +69,20 @@ public class ModBlocks {
                     .sound(SoundType.GLASS)
                     .lightLevel(state -> state.getValue(CheeseLampBlock.CLICKED) ? 15 : 0)));
 
+    public static final Block COLORED_LEAVES = registerBlock("colored_leaves",
+            properties -> new TintedParticleLeavesBlock(0.1f, properties
+                    .mapColor(MapColor.PLANT)
+                    .strength(0.2f)
+                    .randomTicks()
+                    .sound(SoundType.GRASS)
+                    .noOcclusion()
+                    .isValidSpawn(Blocks::ocelotOrParrot)
+                    .isSuffocating(Blocks::never)
+                    .isViewBlocking(Blocks::never)
+                    .ignitedByLava()
+                    .pushReaction(PushReaction.DESTROY)
+                    .isRedstoneConductor(Blocks::never)));
+
     // STAIRS AND SLABS
     public static final Block CHEESE_STAIRS = registerBlock("cheese_stairs",
             properties -> new StairBlock(ModBlocks.CHEESE_BLOCK.defaultBlockState(),

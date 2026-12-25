@@ -37,6 +37,7 @@ public class ModCreativeModeTabs {
                 output.accept(ModBlocks.BOUNTIFUL_CHEESE_ORE);
                 output.accept(ModBlocks.MAGIC_BLOCK);
                 output.accept(ModBlocks.CHEESE_LAMP);
+                output.accept(ModBlocks.COLORED_LEAVES);
 
                 // STAIRS AND SLABS
                 output.accept(ModBlocks.CHEESE_STAIRS);
