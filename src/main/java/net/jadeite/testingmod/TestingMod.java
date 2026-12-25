@@ -14,6 +14,7 @@ import net.jadeite.testingmod.item.ModItems;
 import net.jadeite.testingmod.keybind.ModKeyMappings;
 import net.jadeite.testingmod.loot.ModLootTableModifier;
 import net.jadeite.testingmod.networking.ModPackets;
+import net.jadeite.testingmod.registries.ModCompostables;
 import net.jadeite.testingmod.registries.ModFuels;
 import net.minecraft.resources.Identifier;
 
@@ -34,6 +35,7 @@ public class TestingMod implements ModInitializer {
 		ModPackets.registerPackets();
 		ModAttachmentTypes.registerModAttachments();
 		ModConsumeEffects.registerModConsumeEffects();
+		ModCompostables.registerCompostables();
 
 		LootTableEvents.MODIFY.register(ModLootTableModifier::modifyLootTables);
 
