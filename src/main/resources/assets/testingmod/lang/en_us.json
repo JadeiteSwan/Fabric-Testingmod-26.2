@@ -48,6 +48,9 @@
 
   "block.testingmod.cheese_crop": "Cheese Crop",
 
+  "block.testingmod.cheese_flower": "Cheese Flower",
+  "block.testingmod.potted_cheese_flower": "Potted Cheese Flower",
+
   "creativemodetab.testingmod.cheese_items": "Cheese Items",
   "creativemodetab.testingmod.cheese_blocks": "Cheese Blocks",
   "creativemodetab.testingmod.cheese_tools": "Cheese Tools",

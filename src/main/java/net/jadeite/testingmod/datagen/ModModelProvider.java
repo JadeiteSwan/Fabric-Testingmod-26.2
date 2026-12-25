@@ -58,6 +58,9 @@ public class ModModelProvider extends FabricModelProvider {
 
         // CROPS
         blockModelGenerators.createCropBlock(ModBlocks.CHEESE_CROP, CheeseCropBlock.AGE, 0, 1, 2, 3, 4, 5, 6);
+
+        // FLOWERS
+        blockModelGenerators.createPlantWithDefaultItem(ModBlocks.CHEESE_FLOWER, ModBlocks.POTTED_CHEESE_FLOWER, BlockModelGenerators.PlantType.TINTED);
     }
 
     @Override

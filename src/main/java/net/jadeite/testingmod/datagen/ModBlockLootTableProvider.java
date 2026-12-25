@@ -60,6 +60,10 @@ public class ModBlockLootTableProvider extends FabricBlockLootSubProvider {
         // CROPS
         var builder = LootItemBlockStatePropertyCondition.hasBlockStateProperties(ModBlocks.CHEESE_CROP).setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(CheeseCropBlock.AGE, CheeseCropBlock.MAX_AGE));
         add(ModBlocks.CHEESE_CROP, createCropDrops(ModBlocks.CHEESE_CROP, ModItems.CHEESE_ITEM, ModItems.CHEESE_SEEDS, builder));
+
+        // FLOWERS
+        dropSelf(ModBlocks.CHEESE_FLOWER);
+        add(ModBlocks.POTTED_CHEESE_FLOWER, createPotFlowerItemTable(ModBlocks.CHEESE_FLOWER));
     }
 
     // Multiple block drops with range

@@ -11,6 +11,8 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.valueproviders.UniformInt;
+import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -131,6 +133,22 @@ public class ModBlocks {
                     .noCollision()
                     .instabreak()
                     .sound(SoundType.CROP)
+                    .pushReaction(PushReaction.DESTROY)));
+
+    // FLOWERS
+    public static final Block CHEESE_FLOWER = registerBlock("cheese_flower",
+            properties -> new FlowerBlock(MobEffects.SATURATION, 1, properties
+                    .noCollision()
+                    .instabreak()
+                    .offsetType(BlockBehaviour.OffsetType.XZ)
+                    .mapColor(MapColor.PLANT)
+                    .sound(SoundType.GRASS)
+                    .pushReaction(PushReaction.DESTROY)));
+
+    public static final Block POTTED_CHEESE_FLOWER = registerBlockWithoutBlockItem("potted_cheese_flower",
+            properties -> new FlowerPotBlock(CHEESE_FLOWER, properties
+                    .instabreak()
+                    .noOcclusion()
                     .pushReaction(PushReaction.DESTROY)));
 
     // BLOCK TOOLTIPS

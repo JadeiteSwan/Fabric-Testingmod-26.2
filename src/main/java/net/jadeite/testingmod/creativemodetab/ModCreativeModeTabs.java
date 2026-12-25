@@ -55,6 +55,9 @@ public class ModCreativeModeTabs {
                 output.accept(ModBlocks.CHEESE_BUTTON);
                 output.accept(ModBlocks.CHEESE_PRESSURE_PLATE);
 
+                // FLOWERS
+                output.accept(ModBlocks.CHEESE_FLOWER);
+
             }).build());
 
     public static final CreativeModeTab CHEESE_TOOL_TAB = Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, Identifier.fromNamespaceAndPath(TestingMod.MOD_ID, "cheese_tools"), FabricCreativeModeTab.builder()

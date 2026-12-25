@@ -93,5 +93,11 @@ public class ModBlockTagsProvider extends FabricTagsProvider.BlockTagsProvider {
 
         tag(BlockTags.CROPS)
                 .add(ModBlocks.getRK(ModBlocks.CHEESE_CROP));
+
+        tag(BlockTags.FLOWERS)
+                .add(ModBlocks.getRK(ModBlocks.CHEESE_FLOWER));
+
+        tag(BlockTags.FLOWER_POTS)
+                .add(ModBlocks.getRK(ModBlocks.POTTED_CHEESE_FLOWER));
     }
 }
