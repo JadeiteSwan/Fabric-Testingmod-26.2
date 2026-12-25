@@ -13,6 +13,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.CropBlock;
 import net.minecraft.world.level.storage.loot.LootPool;
 import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
@@ -62,8 +63,9 @@ public class ModBlockLootTableProvider extends FabricBlockLootSubProvider {
         dropSelf(ModBlocks.CHEESE_PRESSURE_PLATE);
 
         // CROPS
-        var builder = LootItemBlockStatePropertyCondition.hasBlockStateProperties(ModBlocks.CHEESE_CROP).setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(CheeseCropBlock.AGE, CheeseCropBlock.MAX_AGE));
-        add(ModBlocks.CHEESE_CROP, createCropDrops(ModBlocks.CHEESE_CROP, ModItems.CHEESE_ITEM, ModItems.CHEESE_SEEDS, builder));
+        add(ModBlocks.CHEESE_CROP, createCropDrops(ModBlocks.CHEESE_CROP, ModItems.MELTED_CHEESE, ModItems.CHEESE_SEEDS,
+                LootItemBlockStatePropertyCondition.hasBlockStateProperties(ModBlocks.CHEESE_CROP)
+                        .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(CheeseCropBlock.AGE, CheeseCropBlock.MAX_AGE))));
 
         this.add(ModBlocks.CHEESE_BERRY_BUSH, block -> this.applyExplosionDecay(block, LootTable.lootTable().withPool(
                         LootPool.lootPool()
@@ -80,6 +82,10 @@ public class ModBlockLootTableProvider extends FabricBlockLootSubProvider {
                         .add(LootItem.lootTableItem(ModItems.CHEESE_BERRIES))
                         .apply(SetItemCountFunction.setCount(UniformGenerator.between(1.0F, 2.0F)))
                         .apply(ApplyBonusCount.addUniformBonusCount(enchantments.getOrThrow(Enchantments.FORTUNE))))));
+
+        add(ModBlocks.RICE_CROP, createCropDrops(ModBlocks.RICE_CROP, ModItems.RICE_SEEDS, ModItems.RICE_SEEDS,
+                LootItemBlockStatePropertyCondition.hasBlockStateProperties(ModBlocks.RICE_CROP)
+                        .setProperties(StatePropertiesPredicate.Builder.properties().hasProperty(CropBlock.AGE, CropBlock.MAX_AGE))));
 
         // FLOWERS
         dropSelf(ModBlocks.CHEESE_FLOWER);

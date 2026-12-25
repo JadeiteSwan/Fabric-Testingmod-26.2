@@ -4,10 +4,7 @@ import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
 import net.jadeite.testingmod.TestingMod;
 import net.jadeite.testingmod.block.ModBlocks;
 import net.jadeite.testingmod.food.ModFoods;
-import net.jadeite.testingmod.item.custom.ChiselItem;
-import net.jadeite.testingmod.item.custom.HammerItem;
-import net.jadeite.testingmod.item.custom.ModArmorEffectItem;
-import net.jadeite.testingmod.item.custom.PaxelItem;
+import net.jadeite.testingmod.item.custom.*;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -29,6 +26,7 @@ public class ModItems {
     public static final Item COAL_CHEESE = registerItem("coal_cheese", properties -> new Item(properties.stacksTo(8)));
 
     public static final Item CHEESE_SEEDS = registerItem("cheese_seeds", properties -> new BlockItem(ModBlocks.CHEESE_CROP, properties.useItemDescriptionPrefix()));
+    public static final Item RICE_SEEDS = registerItem("rice_seeds", properties -> new WaterCropBlockItem(ModBlocks.RICE_CROP, properties.useItemDescriptionPrefix()));
 
     public static final Item CHEESE_BERRIES = registerItem("cheese_berries", properties -> new BlockItem(ModBlocks.CHEESE_BERRY_BUSH, properties.food(ModFoods.CHEESE_BERRIES, ModFoods.CHEESE_BERRIES_EFFECT).useItemDescriptionPrefix()));
 

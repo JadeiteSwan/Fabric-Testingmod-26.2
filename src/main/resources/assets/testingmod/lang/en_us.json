@@ -4,6 +4,7 @@
   "item.testingmod.coal_cheese": "Coal Cheese",
 
   "item.testingmod.cheese_seeds": "Cheese Seeds",
+  "item.testingmod.rice_seeds": "Rice Seeds",
 
   "item.testingmod.melted_cheese": "Melted Cheese",
   "item.testingmod.cheese_berries": "Cheese Berries",
@@ -50,6 +51,7 @@
 
   "block.testingmod.cheese_crop": "Cheese Crop",
   "block.testingmod.cheese_berry_bush": "Cheese Berry Bush",
+  "block.testingmod.rice_crop": "Rice Crop",
 
   "block.testingmod.cheese_flower": "Cheese Flower",
   "block.testingmod.potted_cheese_flower": "Potted Cheese Flower",

@@ -1,10 +1,7 @@
 package net.jadeite.testingmod.block;
 
 import net.jadeite.testingmod.TestingMod;
-import net.jadeite.testingmod.block.custom.CheeseBerryBushBlock;
-import net.jadeite.testingmod.block.custom.CheeseCropBlock;
-import net.jadeite.testingmod.block.custom.CheeseLampBlock;
-import net.jadeite.testingmod.block.custom.MagicBlock;
+import net.jadeite.testingmod.block.custom.*;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -12,7 +9,6 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.util.valueproviders.UniformInt;
-import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
@@ -157,6 +153,14 @@ public class ModBlocks {
                     .randomTicks()
                     .sound(SoundType.SWEET_BERRY_BUSH)
                     .mapColor(MapColor.COLOR_GREEN)
+                    .pushReaction(PushReaction.DESTROY)));
+
+    public static final Block RICE_CROP = registerBlockWithoutBlockItem("rice_crop",
+            properties -> new RiceCropBlock(properties
+                    .randomTicks()
+                    .noCollision()
+                    .instabreak()
+                    .sound(SoundType.CROP)
                     .pushReaction(PushReaction.DESTROY)));
 
     // FLOWERS

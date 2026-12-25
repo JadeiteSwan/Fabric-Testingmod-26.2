@@ -92,7 +92,8 @@ public class ModBlockTagsProvider extends FabricTagsProvider.BlockTagsProvider {
                 .forceAddTag(BlockTags.MINEABLE_WITH_SHOVEL);
 
         tag(BlockTags.CROPS)
-                .add(ModBlocks.getRK(ModBlocks.CHEESE_CROP));
+                .add(ModBlocks.getRK(ModBlocks.CHEESE_CROP))
+                .add(ModBlocks.getRK(ModBlocks.RICE_CROP));
 
         tag(BlockTags.FLOWERS)
                 .add(ModBlocks.getRK(ModBlocks.CHEESE_FLOWER));

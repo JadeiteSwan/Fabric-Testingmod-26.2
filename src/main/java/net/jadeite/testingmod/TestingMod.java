@@ -11,7 +11,6 @@ import net.jadeite.testingmod.creativemodetab.ModCreativeModeTabs;
 import net.jadeite.testingmod.data.ModDataComponents;
 import net.jadeite.testingmod.event.ModServerEvents;
 import net.jadeite.testingmod.item.ModItems;
-import net.jadeite.testingmod.keybind.ModKeyMappings;
 import net.jadeite.testingmod.loot.ModLootTableModifier;
 import net.jadeite.testingmod.networking.ModPackets;
 import net.jadeite.testingmod.registries.ModCompostables;

@@ -21,6 +21,7 @@ import net.minecraft.client.renderer.item.ClientItem;
 import net.minecraft.client.renderer.item.ConditionalItemModel;
 import net.minecraft.client.renderer.item.ItemModel;
 import net.minecraft.client.renderer.item.properties.conditional.HasComponent;
+import net.minecraft.world.level.block.CropBlock;
 
 import java.util.Optional;
 
@@ -61,6 +62,7 @@ public class ModModelProvider extends FabricModelProvider {
         // CROPS
         blockModelGenerators.createCropBlock(ModBlocks.CHEESE_CROP, CheeseCropBlock.AGE, 0, 1, 2, 3, 4, 5, 6);
         blockModelGenerators.createCrossBlock(ModBlocks.CHEESE_BERRY_BUSH, BlockModelGenerators.PlantType.NOT_TINTED, CheeseBerryBushBlock.AGE, 0, 1, 2, 3);
+        blockModelGenerators.createCropBlock(ModBlocks.RICE_CROP, CropBlock.AGE, 0, 1, 2, 3, 4, 5, 6, 7);
 
         // FLOWERS
         blockModelGenerators.createPlantWithDefaultItem(ModBlocks.CHEESE_FLOWER, ModBlocks.POTTED_CHEESE_FLOWER, BlockModelGenerators.PlantType.TINTED);
