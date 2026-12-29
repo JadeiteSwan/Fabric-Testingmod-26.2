@@ -12,18 +12,17 @@ import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
 import net.minecraft.world.level.storage.loot.predicates.LootItemRandomChanceCondition;
-import net.minecraft.world.level.storage.loot.providers.number.ConstantValue;
-import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 
 public class ModLootTableModifier {
     public static void modifyLootTables(ResourceKey<LootTable> key, FabricLootTableBuilder builder, LootTableSource source, HolderLookup.Provider provider) {
 
         if(key.identifier().equals(Identifier.withDefaultNamespace("blocks/short_grass"))) {
             LootPool.Builder poolBuilder = LootPool.lootPool()
-                    .setRolls(ConstantValue.exactly(1))
+                    .setRolls(ContextIntProviders.exactly(1))
                     .when(LootItemRandomChanceCondition.randomChance(0.33f))
                     .add(LootItem.lootTableItem(ModItems.MELTED_CHEESE))
-                    .apply(SetItemCountFunction.setCount(UniformGenerator.between(1f, 2f))
+                    .apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 2))
                             .build());
 
             builder.pool(poolBuilder.build());
@@ -31,10 +30,10 @@ public class ModLootTableModifier {
 
         if(BuiltInLootTables.ABANDONED_MINESHAFT.equals(key)) {
             LootPool.Builder poolBuilder = LootPool.lootPool()
-                    .setRolls(ConstantValue.exactly(1))
+                    .setRolls(ContextIntProviders.exactly(1))
                     .when(LootItemRandomChanceCondition.randomChance(0.5f))
                     .add(LootItem.lootTableItem(ModItems.RAW_CHEESE_ITEM))
-                    .apply(SetItemCountFunction.setCount(UniformGenerator.between(1f, 2f))
+                    .apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 2))
                             .build());
 
             builder.pool(poolBuilder.build());
@@ -42,10 +41,10 @@ public class ModLootTableModifier {
 
         if(key.identifier().equals(Identifier.withDefaultNamespace("entities/zombie"))) {
             LootPool.Builder poolBuilder = LootPool.lootPool()
-                    .setRolls(ConstantValue.exactly(1))
+                    .setRolls(ContextIntProviders.exactly(1))
                     .when(LootItemRandomChanceCondition.randomChance(0.2f))
                     .add(LootItem.lootTableItem(ModItems.COAL_CHEESE))
-                    .apply(SetItemCountFunction.setCount(UniformGenerator.between(1f, 4f))
+                    .apply(SetItemCountFunction.setCount(ContextIntProviders.between(1, 4))
                             .build());
 
             builder.pool(poolBuilder.build());

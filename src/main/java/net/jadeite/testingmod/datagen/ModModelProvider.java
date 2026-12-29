@@ -7,7 +7,6 @@ import net.jadeite.testingmod.block.custom.CheeseBerryBushBlock;
 import net.jadeite.testingmod.block.custom.CheeseCropBlock;
 import net.jadeite.testingmod.block.custom.CheeseLampBlock;
 import net.jadeite.testingmod.data.ModDataComponents;
-import net.jadeite.testingmod.item.ModArmorMaterials;
 import net.jadeite.testingmod.item.ModItems;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
@@ -96,10 +95,10 @@ public class ModModelProvider extends FabricModelProvider {
         itemModelGenerators.generateFlatItem(ModItems.CHEESE_HAMMER, ModelTemplates.FLAT_HANDHELD_ITEM);
 
         // EQUIPMENT
-        itemModelGenerators.generateTrimmableItem(ModItems.CHEESE_HELMET, ModArmorMaterials.CHEESE_KEY, ItemModelGenerators.TRIM_PREFIX_HELMET, false);
-        itemModelGenerators.generateTrimmableItem(ModItems.CHEESE_CHESTPLATE, ModArmorMaterials.CHEESE_KEY, ItemModelGenerators.TRIM_PREFIX_CHESTPLATE, false);
-        itemModelGenerators.generateTrimmableItem(ModItems.CHEESE_LEGGINGS, ModArmorMaterials.CHEESE_KEY, ItemModelGenerators.TRIM_PREFIX_LEGGINGS, false);
-        itemModelGenerators.generateTrimmableItem(ModItems.CHEESE_BOOTS, ModArmorMaterials.CHEESE_KEY, ItemModelGenerators.TRIM_PREFIX_BOOTS, false);
+        itemModelGenerators.generateTrimmableItem(ModItems.CHEESE_HELMET, ItemModelGenerators.TRIM_PREFIX_HELMET, false, java.util.Map.of());
+        itemModelGenerators.generateTrimmableItem(ModItems.CHEESE_CHESTPLATE, ItemModelGenerators.TRIM_PREFIX_CHESTPLATE, false, java.util.Map.of());
+        itemModelGenerators.generateTrimmableItem(ModItems.CHEESE_LEGGINGS, ItemModelGenerators.TRIM_PREFIX_LEGGINGS, false, java.util.Map.of());
+        itemModelGenerators.generateTrimmableItem(ModItems.CHEESE_BOOTS, ItemModelGenerators.TRIM_PREFIX_BOOTS, false, java.util.Map.of());
 
         itemModelGenerators.generateFlatItem(ModItems.CHEESE_HORSE_ARMOR, ModelTemplates.FLAT_ITEM);
 

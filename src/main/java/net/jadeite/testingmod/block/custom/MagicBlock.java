@@ -1,6 +1,5 @@
 package net.jadeite.testingmod.block.custom;
 
-import net.jadeite.testingmod.item.ModItems;
 import net.jadeite.testingmod.tags.ModTags;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
@@ -27,7 +26,7 @@ public class MagicBlock extends Block {
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
         level.addParticle(ParticleTypes.SPORE_BLOSSOM_AIR, pos.getX() + 0.5, pos.getY() + 1, pos.getZ() + 0.5, 0, 1, 0);
-        level.playSound(player, pos, SoundEvents.MOSS_PLACE, SoundSource.BLOCKS, 2f, 1f);
+        level.playSound(player, pos, SoundEvents.MOSS.placeSound().orElseThrow().value(), SoundSource.BLOCKS, 2f, 1f);
         return InteractionResult.SUCCESS;
     }
 

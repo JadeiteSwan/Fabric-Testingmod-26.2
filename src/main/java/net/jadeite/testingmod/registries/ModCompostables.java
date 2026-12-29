@@ -1,15 +1,35 @@
 package net.jadeite.testingmod.registries;
 
-import net.fabricmc.fabric.api.registry.CompostableRegistry;
-import net.jadeite.testingmod.block.ModBlocks;
+import net.fabricmc.fabric.api.item.v1.DefaultItemComponentEvents;
+import net.jadeite.testingmod.TestingMod;
 import net.jadeite.testingmod.item.ModItems;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.item.component.Compostable;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ResolvableInt;
 
 public class ModCompostables {
 
     public static void registerCompostables() {
-        CompostableRegistry.INSTANCE.add(ModItems.MELTED_CHEESE, 0.85f);
-        CompostableRegistry.INSTANCE.add(ModItems.CHEESE_SEEDS, 0.2f);
-        CompostableRegistry.INSTANCE.add(ModBlocks.CHEESE_FLOWER, 0.3f);
-        CompostableRegistry.INSTANCE.add(ModItems.CHEESE_BERRIES, 0.2f);
+        DefaultItemComponentEvents.MODIFY.register(modifyContext -> {
+            modifyContext.modify(ModItems.MELTED_CHEESE, builder ->
+                    builder.set(DataComponents.COMPOSTABLE,
+                            new Compostable(new ResolvableInt.Constant(85))));
+
+            modifyContext.modify(ModItems.CHEESE_SEEDS, builder ->
+                    builder.set(DataComponents.COMPOSTABLE,
+                            new Compostable(new ResolvableInt.Constant(20))));
+
+            modifyContext.modify(BuiltInRegistries.ITEM.get(
+                    Identifier.fromNamespaceAndPath(TestingMod.MOD_ID, "cheese_flower")
+            ).orElseThrow().value(), builder ->
+                    builder.set(DataComponents.COMPOSTABLE,
+                            new Compostable(new ResolvableInt.Constant(30))));
+
+            modifyContext.modify(ModItems.CHEESE_BERRIES, builder ->
+                    builder.set(DataComponents.COMPOSTABLE,
+                            new Compostable(new ResolvableInt.Constant(20))));
+        });
     }
 }

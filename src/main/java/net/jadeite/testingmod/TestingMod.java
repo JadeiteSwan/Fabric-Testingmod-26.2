@@ -6,6 +6,7 @@ import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
 import net.fabricmc.fabric.api.loot.v3.LootTableEvents;
 import net.jadeite.testingmod.attachment.ModAttachmentTypes;
 import net.jadeite.testingmod.block.ModBlocks;
+import net.jadeite.testingmod.component.ModComponents;
 import net.jadeite.testingmod.consumeeffect.ModConsumeEffects;
 import net.jadeite.testingmod.creativemodetab.ModCreativeModeTabs;
 import net.jadeite.testingmod.data.ModDataComponents;
@@ -14,7 +15,6 @@ import net.jadeite.testingmod.item.ModItems;
 import net.jadeite.testingmod.loot.ModLootTableModifier;
 import net.jadeite.testingmod.networking.ModPackets;
 import net.jadeite.testingmod.registries.ModCompostables;
-import net.jadeite.testingmod.registries.ModFuels;
 import net.minecraft.resources.Identifier;
 
 import org.slf4j.Logger;
@@ -26,10 +26,10 @@ public class TestingMod implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
+		ModComponents.registerModComponents();
 		ModCreativeModeTabs.registerModCreativeModeTabs();
 		ModItems.registerModItems();
 		ModBlocks.registerModBlocks();
-		ModFuels.registerFuels();
 		ModDataComponents.registerDataComponents();
 		ModPackets.registerPackets();
 		ModAttachmentTypes.registerModAttachments();

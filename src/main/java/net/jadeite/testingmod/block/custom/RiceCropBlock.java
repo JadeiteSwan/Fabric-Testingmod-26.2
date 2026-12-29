@@ -1,9 +1,9 @@
 package net.jadeite.testingmod.block.custom;
 
+import net.fabricmc.fabric.api.tag.convention.v2.ConventionalFluidTags;
 import net.jadeite.testingmod.item.ModItems;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.tags.FluidTags;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.block.Blocks;
@@ -31,7 +31,7 @@ public class RiceCropBlock extends CropBlock {
             for(Direction direction : Direction.Plane.HORIZONTAL) {
                 BlockState blockState = level.getBlockState(positionBelow.relative(direction));
                 FluidState fluidState = level.getFluidState(positionBelow.relative(direction));
-                if(fluidState.is(FluidTags.WATER) || blockState.is(Blocks.FROSTED_ICE)) {
+                if(fluidState.is(ConventionalFluidTags.WATER) || blockState.is(Blocks.FROSTED_ICE)) {
                     return true;
                 }
             }

@@ -32,6 +32,9 @@ public class ModItemTagsProvider extends FabricTagsProvider.ItemTagsProvider {
                 .add(ModItems.getRK(ModItems.CHEESE_AXE))
                 .add(ModItems.getRK(ModItems.CHEESE_PAXEL));
 
+        tag(ItemTags.DOUSES_CAMPFIRES)
+                .add(ModItems.getRK(ModItems.CHEESE_PAXEL));
+
         tag(ItemTags.SHOVELS)
                 .add(ModItems.getRK(ModItems.CHEESE_SHOVEL))
                 .add(ModItems.getRK(ModItems.CHEESE_PAXEL));
